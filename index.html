@@ -348,7 +348,7 @@ html.th-kerst .k-pod:after{content:"";position:absolute;right:1vw;top:1vh;width:
 <div class="card"><h2>🍰 Traktatie-inzicht</h2><div class="add" style="flex-wrap:wrap;align-items:center"><input type="date" id="trd" style="flex:none"><label><input type="checkbox" id="trtr"> traktatie</label><select id="trty" style="font:inherit;padding:6px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)"><option value="kroket">🍞 Broodje kroket</option><option value="taart">🍰 Taart</option><option value="milkshake">🍨 Milkshake</option></select><button id="trsave">Opslaan</button></div><div id="trk"></div></div>
 <div class="card"><h2>📻 Radio <small style="font-weight:400;color:var(--mut)">· zenders van wie in de kamer zit</small></h2><div id="rlist"></div><div class="add rsrch" style="margin-top:10px;align-items:center"><input id="rq" placeholder="Zoek een zender, bv. Qmusic of NPO Radio 2…" maxlength="60"><button id="rgo" type="button">🔎 Zoeken</button><a id="rweb" class="rbtn" href="https://www.internetradio.nl/" target="_blank" rel="noopener">Internetradio.nl ↗</a></div><div id="rres"></div><div class="hint2" style="margin:2px 0 6px">Tik ▶ om te luisteren of ⭐ om de zender op te slaan bij de naam die hieronder is gekozen.</div><div class="add" style="margin-top:8px"><select id="rp" style="font:inherit;padding:6px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)"></select><input id="rn" placeholder="Zendernaam" maxlength="30"><input id="ru" placeholder="Link van Internetradio.nl of stream (https://…)"><button id="rsave">⭐ Opslaan als voorkeur</button></div><div id="rpanel" style="margin-top:10px"></div><div id="rnow" class="hint2"></div></div>
 </div>
-<div id="knoppen"><button id="themeb" type="button"></button><button id="walkb" type="button" title="Sint en paard door beeld laten lopen, aan of uit"></button><button id="walkmin" type="button" title="Hoe vaak Sint door beeld loopt"></button></div><div id="rver" class="ver">Dashboardversie 03-12-2026 · v18 (knoppen Sint lopen aan/uit en minuten)</div><button id="moreb" type="button">⋯ Traktatie &amp; radio</button>
+<div id="knoppen"><button id="themeb" type="button"></button><button id="walkb" type="button" title="Sint en paard door beeld laten lopen, aan of uit"></button><button id="walkmin" type="button" title="Hoe vaak Sint door beeld loopt"></button></div><div id="rver" class="ver">Dashboardversie 03-12-2026 · v19 (Sint loopt ook op het wandscherm)</div><button id="moreb" type="button">⋯ Traktatie &amp; radio</button>
 </main>
 <canvas id="conf" style="position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:50"></canvas>
 <script>
@@ -1312,7 +1312,7 @@ setInterval(wx, 60000);
     var PAARD_IMG_SHOES = 'data:image/webp;base64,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DJB+cVv3fpJUq6o1U1WrJLmz9blI7ooBkH5xa+/AEMNWK1PLWtkyPDTQ0z4HEJGkDiDGAMjkXrje6xosskrLqouDv7++9UW5DGAECV8xBuFMbnWHV+ja2z8w0F/kiWtHDv1roH/v76/d3Ll6wVyEjSAJLMYYg8hMPpfLL1h1xavx4lfMz+fycxApxhhBglhMGJVTiBZjjBEkk8VUhDFijBH8x1pWUDggSgsAABB8AJ0BKqwCJgI+USiRRyOioaEgdAgocAoJaW7hd2Ed5qubX5v9R6sOMA90XmA/Xj9Vfe19Ff+m80DrMPQA/VX00P+R/ufg5/c79vPZyvG3HFuAS7uffLvazyJL6D/tOOztnvKZ8RCZJ/Tf996mH/J5tvqL/ve4V/Kf6X/veBI/ZIDEe801nTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06OehiN/FI+J9gCD3GnvNNZ06dOnTp06dHOrjLx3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';
     var cv = document.getElementById('sintwalk'), gl = null;
     try { gl = cv.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: true }); } catch (e) { gl = null; }
-    if (!gl) return;
+    if (!gl) { tweeD(); return; }
     document.documentElement.className += ' sw-ok';
     var VS = '#version 300 es\n' +
 'in vec2 aUV;\n' +
@@ -1435,6 +1435,70 @@ setInterval(wx, 60000);
         draw(1, 1); draw(0, 0); [0, 2, 1, 3].forEach(function (n) { draw(2 + n, 0, 1); });
     };
     requestAnimationFrame(frame);
+    /* Reserve voor schermen zonder WebGL2 (zoals het wandscherm met Android 5): zelfde wandeling met gewoon canvas */
+    function tweeD() {
+        var c2 = null; try { c2 = cv.getContext('2d'); } catch (e) { }
+        if (!c2) { var nc = cv.cloneNode(false); cv.parentNode.replaceChild(nc, cv); cv = nc; try { c2 = cv.getContext('2d'); } catch (e) { } }
+        if (!c2) return;
+        document.documentElement.className += ' sw-ok';
+        var PI = Math.PI, A = 0.21, L = 368, PSI = 0.85, D = 2 * L * Math.sin(A), OM = 8.0, SA = -98, SB = SA + D;
+        var legAng = function (s) { s = ((s % (2 * PI)) + 2 * PI) % (2 * PI); var phi, psi = 0;
+            if (s < PI) phi = A * (1 - 2 * s / PI); else { var v = (s - PI) / PI, e = .5 - .5 * Math.cos(PI * v); phi = -A + 2 * A * e; psi = PSI * Math.sin(PI * v); }
+            return [phi, 0.4 * phi - psi]; };
+        var shoeAt = function (s) { s = ((s % (2 * PI)) + 2 * PI) % (2 * PI);
+            if (s < PI) return [SA + D * (s / PI), 0];
+            var v = (s - PI) / PI, e = .5 - .5 * Math.cos(PI * v); return [SB - D * e, 34 * Math.sin(PI * v)]; };
+        /* benen van het paard: x-grenzen en heup (ontwerpcoordinaten 421..1789 x 128..1228) */
+        var LEG = [[1000, 1175, 1115], [1175, 1330, 1215], [1330, 1500, 1440], [1500, 1613, 1550]], LY = 883;
+        var ready = 0, im0 = new Image(), im1 = new Image();
+        im0.onload = im1.onload = function () { if (++ready === 2) cv.className = 'ok'; };
+        im0.src = PAARD_IMG_MAIN; im1.src = PAARD_IMG_SHOES;
+        var mk = function (w, h) { var x = document.createElement('canvas'); x.width = Math.max(1, Math.round(w)); x.height = Math.max(1, Math.round(h)); return x; };
+        var pre = null, preH = 0;
+        var bouw = function (sH) {
+            var kk = sH / 1100, sW = sH * 1368 / 1100, X = function (v) { return (v - 421) * kk; }, Y = function (v) { return (v - 128) * kk; };
+            var body = mk(sW, sH), b = body.getContext('2d'); b.drawImage(im0, 0, 0, sW, sH);
+            var legs = LEG.map(function (g) {
+                b.clearRect(X(g[0]), Y(LY), X(g[1]) - X(g[0]), sH - Y(LY));
+                var lc = mk(X(g[1]) - X(g[0]), sH - Y(LY)); lc.getContext('2d').drawImage(im0, X(g[0]) / kk * im0.width / 1368, Y(LY) / kk * im0.height / 1100, (g[1] - g[0]) * im0.width / 1368, (1228 - LY) * im0.height / 1100, 0, 0, lc.width, lc.height);
+                return { c: lc, x: X(g[0]), y: Y(LY), hx: X(g[2]), hy: Y(860) };
+            });
+            var cut = X(722), sh = [mk(cut, sH), mk(sW - cut, sH)];
+            sh[0].getContext('2d').drawImage(im1, 0, 0, sW, sH);
+            sh[1].getContext('2d').drawImage(im1, -cut, 0, sW, sH);
+            pre = { body: body, legs: legs, sh: sh, cut: cut, kk: kk, sW: sW }; preH = sH;
+        };
+        var t = 0, wait = 3, last = 0;
+        SINTLOOP.opnieuw = function () { t = 0; wait = 3; };
+        SINTLOOP.korter = function () { if (t === 0 && wait > SINTLOOP.min * 60) wait = SINTLOOP.min * 60; };
+        var leeg = true;
+        var f2 = function (now) {
+            requestAnimationFrame(f2);
+            var dt = last ? Math.min((now - last) / 1000, 0.05) : 0; last = now;
+            if (ready < 2 || !SINTLOOP.aan || !/(^|\s)th-sint(\s|$)/.test(document.documentElement.className)) return;
+            var W = cv.clientWidth, H = cv.clientHeight; if (W < 2 || H < 2) return;
+            if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; leeg = true; }
+            if (wait > 0) { if (!leeg) { c2.clearRect(0, 0, W, H); leeg = true; } wait -= dt; return; }
+            var sH = Math.round(H * 0.92); if (!pre || preH !== sH) bouw(sH);
+            var kk = pre.kk, sW = pre.sW;
+            t += dt;
+            var ph = t * OM, vs = OM * D / PI, span = W + sW, px = span / 2 - t * vs * kk;
+            if (px < -span / 2) { t = 0; wait = SINTLOOP.min * 60; c2.clearRect(0, 0, W, H); leeg = true; return; }
+            var sp = ph % PI, pb = A * (1 - 2 * sp / PI), bob = -L * (1 - Math.cos(pb));
+            var s0 = shoeAt(ph), s1 = shoeAt(ph + PI), x0 = W / 2 + px - sW / 2, y0 = (H - sH) / 2 - bob * kk;
+            c2.clearRect(0, 0, W, H); leeg = false;
+            c2.save(); c2.translate(x0 + sW / 2, y0 + sH / 2); c2.rotate(-0.004 * Math.sin(ph)); c2.translate(-sW / 2, -sH / 2);
+            c2.drawImage(pre.sh[0], s0[0] * kk, -(s0[1] - bob) * kk);
+            c2.drawImage(pre.sh[1], pre.cut + s1[0] * kk, -(s1[1] - bob) * kk);
+            c2.drawImage(pre.body, 0, 0);
+            [0, 2, 1, 3].forEach(function (n) {
+                var g = pre.legs[n], q = legAng(ph + (n === 1 || n === 2 ? PI : 0));
+                c2.save(); c2.translate(g.hx, g.hy); c2.rotate(q[0]); c2.translate(-g.hx, -g.hy); c2.drawImage(g.c, g.x, g.y); c2.restore();
+            });
+            c2.restore();
+        };
+        requestAnimationFrame(f2);
+    }
 })();
 </script>
 </body>
