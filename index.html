@@ -348,7 +348,7 @@ html.th-kerst .k-pod:after{content:"";position:absolute;right:1vw;top:1vh;width:
 <div class="card"><h2>🍰 Traktatie-inzicht</h2><div class="add" style="flex-wrap:wrap;align-items:center"><input type="date" id="trd" style="flex:none"><label><input type="checkbox" id="trtr"> traktatie</label><select id="trty" style="font:inherit;padding:6px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)"><option value="kroket">🍞 Broodje kroket</option><option value="taart">🍰 Taart</option><option value="milkshake">🍨 Milkshake</option></select><button id="trsave">Opslaan</button></div><div id="trk"></div></div>
 <div class="card"><h2>📻 Radio <small style="font-weight:400;color:var(--mut)">· zenders van wie in de kamer zit</small></h2><div id="rlist"></div><div class="add rsrch" style="margin-top:10px;align-items:center"><input id="rq" placeholder="Zoek een zender, bv. Qmusic of NPO Radio 2…" maxlength="60"><button id="rgo" type="button">🔎 Zoeken</button><a id="rweb" class="rbtn" href="https://www.internetradio.nl/" target="_blank" rel="noopener">Internetradio.nl ↗</a></div><div id="rres"></div><div class="hint2" style="margin:2px 0 6px">Tik ▶ om te luisteren of ⭐ om de zender op te slaan bij de naam die hieronder is gekozen.</div><div class="add" style="margin-top:8px"><select id="rp" style="font:inherit;padding:6px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)"></select><input id="rn" placeholder="Zendernaam" maxlength="30"><input id="ru" placeholder="Link van Internetradio.nl of stream (https://…)"><button id="rsave">⭐ Opslaan als voorkeur</button></div><div id="rpanel" style="margin-top:10px"></div><div id="rnow" class="hint2"></div></div>
 </div>
-<div id="knoppen"><button id="themeb" type="button"></button><button id="walkb" type="button" title="Sint en paard door beeld laten lopen, aan of uit"></button><button id="walkmin" type="button" title="Hoe vaak Sint door beeld loopt"></button></div><div id="rver" class="ver">Dashboardversie 03-12-2026 · v19 (Sint loopt ook op het wandscherm)</div><button id="moreb" type="button">⋯ Traktatie &amp; radio</button>
+<div id="knoppen"><button id="themeb" type="button"></button><button id="walkb" type="button" title="Sint en paard door beeld laten lopen, aan of uit"></button><button id="walkmin" type="button" title="Hoe vaak Sint door beeld loopt"></button></div><div id="rver" class="ver">Dashboardversie 08-12-2026 · v20 (maximaal 12 mensen)</div><button id="moreb" type="button">⋯ Traktatie &amp; radio</button>
 </main>
 <canvas id="conf" style="position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:50"></canvas>
 <script>
@@ -413,7 +413,7 @@ function applyThemeClass() { var c = document.documentElement.className.replace(
 applyThemeClass();
 var people = [{ n: 'Stephan', c: 0 }, { n: 'Jan Willem', c: 0 }, { n: 'Amel', c: 0 }, { n: 'Richard', c: 0 }, { n: 'Kevin', c: 0 }];
 try { var s = JSON.parse(localStorage.getItem('koffierad') || 'null'); if (Array.isArray(s) && s.length) people = s; } catch (e) { }
-var MAXP = 8, WD = ['ma', 'di', 'wo', 'do', 'vr'], editI = null;
+var MAXP = 12, WD = ['ma', 'di', 'wo', 'do', 'vr'], editI = null;
 people = people.filter(function (p) { return !p.opt && p.d === undefined; });
 people.forEach(function (p) { if (!Array.isArray(p.days)) p.days = [1, 2, 3, 4, 5]; });
 var jeName = function () { var j = people.find(function (p) { return p.opt; }); return j ? j.n : 'Jan Erik'; };
